@@ -33,10 +33,14 @@ $enc = [System.Text.Encoding]::GetEncoding(28591)
 $s = $enc.GetString([System.IO.File]::ReadAllBytes($asar))
 $pairs = @(
   @('hasPlus:e.hasPlus', 'hasPlus:!0'),
-  @('if(!v.isAuthorized||E.isFreeDesktopUser||Z||E.limitedFreePlayback)return t0.e.PREVIEW;if(E.isFreeWebUser)return t0.e.EFFICIENT;', 'if(!v.isAuthorized)return t0.e.PREVIEW;return t0.e.EFFICIENT;'),
+  @('if(!v.isAuthorized||E.isFreeDesktopUser||Z||E.limitedFreePlayback)return t0.e.PREVIEW;if(E.isFreeWebUser)return t0.e.EFFICIENT;', 'if(!v.isAuthorized)return t0.e.PREVIEW;return t0.e.HIGH_QUALITY;'),
   @('isAvailable:!!(null==e?void 0:e.available)', 'isAvailable:!0'),
   @('isAvailable:!!e.available', 'isAvailable:!0')
 )
+$qLen = $pairs[1][0].Length
+$oldQ = 'if(!v.isAuthorized)return t0.e.PREVIEW;return t0.e.EFFICIENT;'.PadRight($qLen)
+$newQ = 'if(!v.isAuthorized)return t0.e.PREVIEW;return t0.e.HIGH_QUALITY;'.PadRight($qLen)
+if ($s.Contains($oldQ)) { $s = $s.Replace($oldQ, $newQ) }
 foreach ($p in $pairs) {
   $from = $p[0]
   $to = $p[1].PadRight($from.Length)

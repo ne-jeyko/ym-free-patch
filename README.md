@@ -9,7 +9,7 @@
 **Что делает**
 
 - Включает `hasPlus` в клиенте — пропадают paywall, баннеры и реклама.
-- Ставит качество `lq` (как в бесплатном веб-плеере).
+- Ставит качество `lossless` (FLAC), как у Plus.
 - Разблокирует треки, которые клиент считает недоступными.
 
 **Требования**
@@ -50,7 +50,7 @@
 **What it does**
 
 - Forces `hasPlus` in the client — no paywall, banners or ads.
-- Uses `lq` quality (same as the free web player).
+- Uses `lossless` quality (FLAC), same as Plus.
 - Unlocks tracks the client treats as unavailable.
 
 **Requirements**
